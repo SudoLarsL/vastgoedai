@@ -12,6 +12,7 @@ import { Building2, Upload, ArrowLeft, Loader2, FileText, AlertCircle } from 'lu
 import { UserButton } from '@clerk/nextjs'
 import { WoningData, AnalyseResultaat } from '@/types/analyse'
 import ResultatenPanel from '@/components/ResultatenPanel'
+import AdresZoeker from '@/components/AdresZoeker'
 import Papa from 'papaparse'
 
 const DEFAULT_FORM: WoningData = {
@@ -178,6 +179,22 @@ export default function AnalysePage() {
             <CardTitle className="text-base">Pandgegevens</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
+            {/* BAG adres-autocomplete */}
+            <div className="space-y-2">
+              <p className="text-xs text-slate-500 font-medium">Of zoek automatisch op adres</p>
+              <AdresZoeker
+                onSelectAdres={(data) => {
+                  setForm(prev => ({
+                    ...prev,
+                    adres: data.adres || prev.adres,
+                    stad: data.stad || prev.stad,
+                    oppervlak: data.oppervlak > 0 ? data.oppervlak : prev.oppervlak,
+                    bouwjaar: data.bouwjaar > 0 ? data.bouwjaar : prev.bouwjaar,
+                  }))
+                }}
+              />
+            </div>
+
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-2">
                 <Label htmlFor="adres">Adres *</Label>
